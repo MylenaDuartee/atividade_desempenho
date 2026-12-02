@@ -5,7 +5,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
 
-BASE = os.environ.get("BASE_URL", "http://127.0.0.1:3000")
+BASE = os.environ.get("BASE_URL", "http://localhost:3000")
 
 
 def abrir(driver):
@@ -13,6 +13,19 @@ def abrir(driver):
     WebDriverWait(driver, 10).until(
         EC.presence_of_element_located((By.CSS_SELECTOR, "#patient-list [data-patient-id]"))
     )
+
+def preencher_data(driver, elemento_id, valor):
+    campo = driver.find_element(By.ID, elemento_id)
+    driver.execute_script(
+        """
+        arguments[0].value = arguments[1];
+        arguments[0].dispatchEvent(new Event("input", { bubbles: true }));
+        arguments[0].dispatchEvent(new Event("change", { bubbles: true }));
+        """,
+        campo,
+        valor,
+    )
+    assert campo.get_attribute("value") == valor
 
 
 def test_lista_pacientes_carrega(driver):
@@ -73,8 +86,12 @@ def test_cadastro_rejeita_nome_vazio(driver):
 def test_registra_atendimento_com_sucesso(driver):
     abrir(driver)
     driver.find_element(By.CSS_SELECTOR, '[data-patient-id="1"]').click()
-    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.ID, "encounter-complaint-input")))
-    driver.find_element(By.ID, "encounter-date-input").send_keys("2026-09-10T10:30")
+    WebDriverWait(driver, 5).until(
+        EC.presence_of_element_located(
+            (By.CSS_SELECTOR, "#detail-panel .encounter-list")
+        )
+    )
+    preencher_data(driver, "encounter-date-input", "2026-09-10T10:30")
     driver.find_element(By.ID, "encounter-complaint-input").send_keys("Consulta de teste funcional")
     driver.find_element(By.ID, "save-encounter-button").click()
     WebDriverWait(driver, 5).until(
@@ -85,7 +102,11 @@ def test_registra_atendimento_com_sucesso(driver):
 def test_atendimento_rejeita_queixa_vazia(driver):
     abrir(driver)
     driver.find_element(By.CSS_SELECTOR, '[data-patient-id="1"]').click()
-    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.ID, "save-encounter-button")))
+    WebDriverWait(driver, 5).until(
+        EC.presence_of_element_located(
+            (By.CSS_SELECTOR, "#detail-panel .encounter-list")
+        )
+    )
     driver.find_element(By.ID, "encounter-date-input").send_keys("2026-09-10T10:30")
     driver.find_element(By.ID, "save-encounter-button").click()
     WebDriverWait(driver, 5).until(
