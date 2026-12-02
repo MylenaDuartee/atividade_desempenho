@@ -1,0 +1,10 @@
+﻿cenario,execucao,data,tipo_teste,usuarios,ritmo_r,duracao_s,requisicoes,p50_ms,p95_ms,req_s,falhas_pct,decisao,justificativa
+Desafio A - Abertura da matrícula,r1,2026-11-27,carga,100,10,130,11858,54,71,90.8,0.0,não atende,p95 geral 71 ms <= 800 ms; p95 do comprovante 8400 ms > 1500 ms.
+Desafio A - Abertura da matrícula,r2,2026-12-01,carga,100,10,130,11773,53,69,90.12,0.0,não atende,p95 geral 69 ms <= 800 ms; p95 do comprovante 8300 ms > 1500 ms.
+Desafio A - Abertura da matrícula,r3,2026-12-01,carga,100,10,130,11778,57,89,89.97,0.03,não atende,p95 do comprovante 8600 ms > 1500 ms; 3 ConnectionError WinError 10048 (0.03% de falhas).
+Desafio A - Abertura da matrícula,r1,2026-12-01,pico,200,40,35,5052,55,90,143.31,0.0,não atende,p95 geral 90 ms <= 800 ms; p95 do comprovante 21000 ms > 1500 ms.
+Desafio A - Abertura da matrícula,r2,2026-12-01,pico,200,40,35,5231,56,83,148.57,0.0,não atende,p95 geral 83 ms <= 800 ms; p95 do comprovante 19000 ms > 1500 ms.
+Desafio A - Abertura da matrícula,r3,2026-12-01,pico,200,40,35,5526,63,130,155.67,0.0,não atende,p95 geral 130 ms <= 800 ms; p95 do comprovante 15000 ms > 1500 ms.
+Desafio A - Abertura da matrícula,r1,2026-12-01,estresse,400,50,240,37640,130,2300,156.29,11.72,não atende,p95 geral 2300 ms > 800 ms e comprovante 7800 ms > 1500 ms; 4407 HTTP 401 por falta de matriculas validas e 3 ConnectionError WinError 10048.
+Desafio A - Abertura da matrícula,r2,2026-12-01,estresse,400,50,240,37547,150,2000,156.08,11.88,não atende,p95 geral 2000 ms > 800 ms e comprovante 7800 ms > 1500 ms; 4459 HTTP 401 por falta de matriculas validas e 3 ConnectionError WinError 10048.
+Desafio A - Abertura da matrícula,r3,2026-12-01,estresse,400,50,240,40244,94,1400,167.18,12.25,não atende,p95 geral 1400 ms > 800 ms e comprovante 7800 ms > 1500 ms; 4922 HTTP 401 por falta de matriculas validas e 6 ConnectionError WinError 10048.
