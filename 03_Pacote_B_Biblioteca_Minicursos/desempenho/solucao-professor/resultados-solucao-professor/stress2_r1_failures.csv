@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,catalogo,CatchResponseError('HTTP 503'),4882,2026-12-04T01:50:56Z,2026-12-04T01:52:18Z
